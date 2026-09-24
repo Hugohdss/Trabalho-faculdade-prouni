@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma de análise de dados do Prouni 2017 com recomendações baseadas em IA.">
+    <title>Prouni | Análise de Dados 2017</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- comesso do código -->
+    <!-- BARRA GOVERNAMENTAL -->
+    <div class="govbar">
+        <div class="container govbar-content">
+            <strong>gov.br</strong>
+            <nav class="gov-links" aria-label="Links governamentais">
+                <a href="#">Acesso à informação</a>
+                <span>|</span>
+                <a href="#">Participe</a>
+                <span>|</span>
+                <a href="#">Serviços</a>
+                <span>|</span>
+                <a href="#">Legislação</a>
+                <span>|</span>
+                <a href="#">Órgãos do Governo</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="container header-content">
+            <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+
+            <a href="#" class="brand">
+                <span class="brand-mec">MEC</span>
+                <span class="brand-divider">|</span>
+                <span class="brand-prouni">PROUNI</span>
+                <small>Programa Universidade para Todos</small>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a class="active" href="#inicio">Início</a>
+                <a href="#prouni">O Prouni</a>
+                <a href="#inscricoes">Inscrições</a>
+                <a href="#cronograma">Cronograma</a>
+                <a href="#resultados">Resultados</a>
+                <a href="#duvidas">Dúvidas</a>
+            </nav>
+
+            <button class="search-icon" aria-label="Pesquisar">⌕</button>
+        </div>
+    </header>
+
+    <main id="inicio">
+
+        <!-- HERO -->
+        <section class="hero" id="prouni">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow">PROUNI</span>
+                    <h1>Programa Universidade<br>para Todos</h1>
+                    <p>
+                        O Prouni oferece bolsas de estudo integrais e parciais
+                        em instituições privadas de ensino superior para
+                        estudantes sem diploma de nível superior.
+                    </p>
+                    <a class="primary-button" href="https://acessounico.mec.gov.br/prouni" target="_blank" rel="noopener">
+                        Acessar Prouni / GOV.BR ↗
+                    </a>
+                </div>
+
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        <img src="Imagem da plataforma.jfif" alt="imagem que referencia estudantes ultilizando a plataforma para ver se passaram no prouni" class="imagem_da_plataforma">
+                    </div>
+                </div>
+
+                <div class="hero-side">
+                    <strong>Mais oportunidades<br>para o seu futuro</strong>
+                    <div class="color-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONSULTA -->
+        <section class="search-section" id="inscricoes">
+            <div class="container">
+                <div class="search-box">
+                    <h2>Consulte as bolsas</h2>
+
+                    <form id="searchForm">
+                        <div class="field">
+                            <label for="curso">Curso</label>
+                            <select id="curso">
+                                <option value="">Selecione o curso</option>
+                                <option>Administração</option>
+                                <option>Direito</option>
+                                <option>Enfermagem</option>
+                                <option>Engenharia</option>
+                                <option>Pedagogia</option>
+                                <option>Sistemas de Informação</option>
+                                <option>Medicina</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="instituicao">Instituição</label>
+                            <select id="instituicao">
+                                <option value="">Selecione a instituição</option>
+                                <option>Instituição pública/privada</option>
+                                <option>Centro Universitário</option>
+                                <option>Faculdade</option>
+                                <option>Universidade</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="municipio">Município</label>
+                            <select id="municipio">
+                                <option value="">Selecione o município</option>
+                                <option>Recife</option>
+                                <option>São Paulo</option>
+                                <option>Rio de Janeiro</option>
+                                <option>Belo Horizonte</option>
+                                <option>Salvador</option>
+                                <option>Brasília</option>
+                            </select>
+                        </div>
+
+                        <button class="search-button" type="submit">
+                            <span>⌕</span> Buscar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARDS INFORMATIVOS -->
+        <section class="info-section" id="cronograma">
+            <div class="container info-grid">
+                <article class="info-card">
+                    <div class="card-icon">☰</div>
+                    <div>
+                        <h3>Como funciona</h3>
+                        <p>Entenda as etapas do processo de inscrição e seleção do Prouni.</p>
+                        <a href="#">Saiba mais →</a>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">●</div>
+                    <div>
+                        <h3>Quem pode participar</h3>
+                        <p>Confira os requisitos para concorrer às bolsas do programa.</p>
+                        <a href="#">Saiba mais →</a>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">▣</div>
+                    <div>
+                        <h3>Calendário</h3>
+                        <p>Veja as datas importantes e as etapas do Prouni.</p>
+                        <a href="#">Saiba mais →</a>
+                    </div>
+                </article>
+
+                <article class="info-card" id="resultados">
+                    <div class="card-icon">▮</div>
+                    <div>
+                        <h3>Resultados</h3>
+                        <p>Consulte os resultados e acompanhe as próximas etapas.</p>
+                        <a href="#ia-results">Ver análise →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- DASHBOARD DOS DADOS -->
+        <section class="dashboard">
+            <div class="container">
+                <div class="section-title">
+                    <div class="title-icon">▥</div>
+                    <div>
+                        <h2>Análise dos dados do Prouni — 2017</h2>
+                        <p>Exploração e visualização dos dados dos estudantes beneficiários do Prouni no ano de 2017.</p>
+                    </div>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <span class="metric-icon">●</span>
+                        <div><strong>236.636</strong><small>registros</small></div>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">◇</span>
+                        <div><strong>15</strong><small>variáveis</small></div>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon green">✓</span>
+                        <div><small>Bolsa integral</small><strong>100%</strong></div>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon orange">◕</span>
+                        <div><small>Bolsa parcial</small><strong>50%</strong></div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <article class="chart-card">
+                        <h3>Distribuição por tipo de bolsa</h3>
+                        <div class="pie-wrap">
+                            <div class="pie-chart"></div>
+                            <div class="legend">
+                                <span><i class="blue"></i> Bolsa integral (72%)</span>
+                                <span><i class="orange"></i> Bolsa parcial (28%)</span>
+                            </div>
+                        </div>
+                    </article>
+                    <!--
+                    <article lass="chart-card">
+                        <h3>Perfil dos beneficiários</h3>
+                        <div class="fake-bars">
+                            <span style="height:70%"></span>
+                            <span style="height:52%"></span>
+                            <span style="height:82%"></span>
+                            <span style="height:61%"></span>
+                            <span style="height:75%"></span>
+                            <span style="height:45%"></span>
+                            <span style="height:34%"></span>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Sexo</span>
+                            <span>Raça/Cor</span>
+                        </div>
+                    </article>
+                    -->
+                    <article class="chart-card">
+                        <h3>Perfil dos beneficiários</h3>
+
+                        <div id="graficoPerfil">
+                        </div>
+                    </article>
+
+
+
+                    <article class="chart-card">
+                        <h3>Distribuição por região/UF</h3>
+                        <div class="region-list">
+                            <span><i></i> Norte <b>25,93%</b></span>
+                            <span><i></i> Nordeste <b>33,33%</b></span>
+                            <span><i></i> Centro-Oeste <b>14,81%</b></span>
+                            <span><i></i> Sudeste <b>14,81%</b></span>
+                            <span><i></i> Sul <b>11,11%</b></span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÁREA DA IA -->
+        <section class="ai-section" id="ia-results">
+            <div class="container">
+                <div class="ai-heading">
+                    <span class="ai-badge">IA</span>
+                    <div>
+                        <h2>Análise inteligente dos dados</h2>
+                        <p>
+                            Informe os parâmetros desejados e utilize a IA para gerar
+                            uma análise baseada nos dados do Prouni.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ai-panel">
+                    <div class="ai-parameters">
+                        <h3>Parâmetros da análise</h3>
+
+                        <div class="parameter-grid">
+                            <div class="field">
+                                <label for="iaTipoBolsa">Tipo de bolsa</label>
+                                <select id="iaTipoBolsa">
+                                    <option value="todos">EX.: 50%</option>
+                                    <option value="integral">Integral — 100%</option>
+                                    <option value="parcial">Parcial — 50%</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="iaSexo">Sexo</label>
+                                <select id="iaSexo">
+                                    <option value="todos">EX.: Feminino</option>
+                                    <option value="feminino">Feminino</option>
+                                    <option value="masculino">Masculino</option>
+                                </select>
+                            </div>
+
+
+
+
+                            <div class="field">
+                                <label for="iaRegiao">Região</label>
+                                <select id="iaRegiao">
+                                    <option value="todas">EX.: Norte</option>
+                                    <option value="norte">Norte</option>
+                                    <option value="nordeste">Nordeste</option>
+                                    <option value="centro-oeste">Centro-Oeste</option>
+                                    <option value="sudeste">Sudeste</option>
+                                    <option value="sul">Sul</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="iaCurso">Curso</label>
+                                <input id="iaCurso" type="text" placeholder="Ex.: Administração">
+                            </div>
+                        </div>
+
+                        <button class="ai-button" id="aiButton" type="button">
+                            <span>✦</span> Buscar com IA
+                        </button>
+                    </div>
+
+                    <!-- RESULTADO DA IA -->
+                    <div class="ai-result" id="aiResult" aria-live="polite">
+                        <div class="result-empty">
+                            <div class="result-icon">✦</div>
+                            <h3>O resultado da IA aparecerá aqui</h3>
+                            <p>
+                                Preencha os parâmetros acima e clique em
+                                <strong>Buscar com IA</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DÚVIDAS -->
+        <section class="faq-section" id="duvidas">
+            <div class="container">
+                <h2>Dúvidas</h2>
+                <details>
+                    <summary>O que é o Prouni?</summary>
+                    <p>O Programa Universidade para Todos (Prouni), criado em 2004 e instituído pela Lei nº 11.096/2005, oferta bolsas de estudo integrais, que corresponde ao valor total da mensalidade do curso, tornando-o totalmente gratuito para o estudante, e parciais, que corresponde a 50% do valor da mensalidade do curso. As bolsas são para cursos de graduação e sequenciais de formação específica, em instituições particulares de educação superior.</p>
+                </details>
+                <details>
+                    <summary>O que esta plataforma analisa?</summary>
+                    <p>Analisa a partir das informações do Portal Único de Acesso ao Ensino Superior do Ministério da Educação (MEC) se os estudantes podem receber e qual tipo de bolsa será recebido pelo estudante.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <strong>MEC | PROUNI</strong>
+            <span>Projeto acadêmico — Análise de dados do Prouni 2017</span>
+        </div>
+    </footer>
+
+    <script src="js.js"></script>
+</body>
+
+</html>
