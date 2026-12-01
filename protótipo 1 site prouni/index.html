@@ -45,7 +45,6 @@
             <nav class="main-nav" id="mainNav">
                 <a class="active" href="#inicio">Início</a>
                 <a href="#prouni">O Prouni</a>
-                <a href="#inscricoes">Inscrições</a>
                 <a href="#cronograma">Cronograma</a>
                 <a href="#resultados">Resultados</a>
                 <a href="#duvidas">Dúvidas</a>
@@ -82,59 +81,6 @@
                 <div class="hero-side">
                     <strong>Mais oportunidades<br>para o seu futuro</strong>
                     <div class="color-line"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONSULTA -->
-        <section class="search-section" id="inscricoes">
-            <div class="container">
-                <div class="search-box">
-                    <h2>Consulte as bolsas</h2>
-
-                    <form id="searchForm">
-                        <div class="field">
-                            <label for="curso">Curso</label>
-                            <select id="curso">
-                                <option value="">Selecione o curso</option>
-                                <option>Administração</option>
-                                <option>Direito</option>
-                                <option>Enfermagem</option>
-                                <option>Engenharia</option>
-                                <option>Pedagogia</option>
-                                <option>Sistemas de Informação</option>
-                                <option>Medicina</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="instituicao">Instituição</label>
-                            <select id="instituicao">
-                                <option value="">Selecione a instituição</option>
-                                <option>Instituição pública/privada</option>
-                                <option>Centro Universitário</option>
-                                <option>Faculdade</option>
-                                <option>Universidade</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="municipio">Município</label>
-                            <select id="municipio">
-                                <option value="">Selecione o município</option>
-                                <option>Recife</option>
-                                <option>São Paulo</option>
-                                <option>Rio de Janeiro</option>
-                                <option>Belo Horizonte</option>
-                                <option>Salvador</option>
-                                <option>Brasília</option>
-                            </select>
-                        </div>
-
-                        <button class="search-button" type="submit">
-                            <span>⌕</span> Buscar
-                        </button>
-                    </form>
                 </div>
             </div>
         </section>
@@ -270,8 +216,7 @@
                     <div>
                         <h2>Análise inteligente dos dados</h2>
                         <p>
-                            Informe os parâmetros desejados e utilize a IA para gerar
-                            uma análise baseada nos dados do Prouni.
+                            Informe as características do perfil que deseja analisar. Os parâmetros serão enviados ao serviço de inteligência artificial para gerar o resultado.
                         </p>
                     </div>
                 </div>
@@ -282,46 +227,99 @@
 
                         <div class="parameter-grid">
                             <div class="field">
-                                <label for="iaTipoBolsa">Tipo de bolsa</label>
-                                <select id="iaTipoBolsa">
-                                    <option value="todos">EX.: 50%</option>
-                                    <option value="integral">Integral — 100%</option>
-                                    <option value="parcial">Parcial — 50%</option>
-                                </select>
-                            </div>
-
-                            <div class="field">
-                                <label for="iaSexo">Sexo</label>
-                                <select id="iaSexo">
-                                    <option value="todos">EX.: Feminino</option>
-                                    <option value="feminino">Feminino</option>
-                                    <option value="masculino">Masculino</option>
-                                </select>
-                            </div>
-
-
-
-
-                            <div class="field">
-                                <label for="iaRegiao">Região</label>
-                                <select id="iaRegiao">
-                                    <option value="todas">EX.: Norte</option>
-                                    <option value="norte">Norte</option>
-                                    <option value="nordeste">Nordeste</option>
-                                    <option value="centro-oeste">Centro-Oeste</option>
-                                    <option value="sudeste">Sudeste</option>
-                                    <option value="sul">Sul</option>
+                                <label for="iaModalidade">Modalidade de ensino</label>
+                                <select id="iaModalidade" name="modalidadeEnsino">
+                                    <option value="">Todas as modalidades</option>
+                                    <option value="Presencial">Presencial</option>
+                                    <option value="EAD">Educação a distância (EAD)</option>
                                 </select>
                             </div>
 
                             <div class="field">
                                 <label for="iaCurso">Curso</label>
-                                <input id="iaCurso" type="text" placeholder="Ex.: Administração">
+                                <input id="iaCurso" name="curso" type="text" placeholder="Ex.: Administração">
+                            </div>
+
+                            <div class="field">
+                                <label for="iaTurno">Turno do curso</label>
+                                <select id="iaTurno" name="turnoCurso">
+                                    <option value="">Todos os turnos</option>
+                                    <option value="Matutino">Matutino</option>
+                                    <option value="Vespertino">Vespertino</option>
+                                    <option value="Noturno">Noturno</option>
+                                    <option value="Integral">Integral</option>
+                                    <option value="EAD">A distância</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="iaSexo">Sexo do beneficiário</label>
+                                <select id="iaSexo" name="sexoBeneficiario">
+                                    <option value="">Todos</option>
+                                    <option value="Feminino">Feminino</option>
+                                    <option value="Masculino">Masculino</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="iaRaca">Raça/cor do beneficiário</label>
+                                <select id="iaRaca" name="racaCorBeneficiario">
+                                    <option value="">Todas</option>
+                                    <option value="Branca">Branca</option>
+                                    <option value="Preta">Preta</option>
+                                    <option value="Parda">Parda</option>
+                                    <option value="Amarela">Amarela</option>
+                                    <option value="Indígena">Indígena</option>
+                                    <option value="Não informado">Não informado</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="iaDeficiencia">Pessoa com deficiência</label>
+                                <select id="iaDeficiencia" name="beneficiarioDeficiencia">
+                                    <option value="">Indiferente</option>
+                                    <option value="Sim">Sim</option>
+                                    <option value="Não">Não</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="iaUF">Estado (UF)</label>
+                                <select id="iaUF" name="ufBeneficiario">
+                                    <option value="">Todos os estados</option>
+                                    <option value="AC">Acre (AC)</option>
+                                    <option value="AL">Alagoas (AL)</option>
+                                    <option value="AP">Amapá (AP)</option>
+                                    <option value="AM">Amazonas (AM)</option>
+                                    <option value="BA">Bahia (BA)</option>
+                                    <option value="CE">Ceará (CE)</option>
+                                    <option value="DF">Distrito Federal (DF)</option>
+                                    <option value="ES">Espírito Santo (ES)</option>
+                                    <option value="GO">Goiás (GO)</option>
+                                    <option value="MA">Maranhão (MA)</option>
+                                    <option value="MT">Mato Grosso (MT)</option>
+                                    <option value="MS">Mato Grosso do Sul (MS)</option>
+                                    <option value="MG">Minas Gerais (MG)</option>
+                                    <option value="PA">Pará (PA)</option>
+                                    <option value="PB">Paraíba (PB)</option>
+                                    <option value="PR">Paraná (PR)</option>
+                                    <option value="PE">Pernambuco (PE)</option>
+                                    <option value="PI">Piauí (PI)</option>
+                                    <option value="RJ">Rio de Janeiro (RJ)</option>
+                                    <option value="RN">Rio Grande do Norte (RN)</option>
+                                    <option value="RS">Rio Grande do Sul (RS)</option>
+                                    <option value="RO">Rondônia (RO)</option>
+                                    <option value="RR">Roraima (RR)</option>
+                                    <option value="SC">Santa Catarina (SC)</option>
+                                    <option value="SP">São Paulo (SP)</option>
+                                    <option value="SE">Sergipe (SE)</option>
+                                    <option value="TO">Tocantins (TO)</option>
+                                </select>
                             </div>
                         </div>
 
                         <button class="ai-button" id="aiButton" type="button">
-                            <span>✦</span> Buscar com IA
+                            <span>✦</span> Analisar perfil
                         </button>
                     </div>
 
@@ -331,8 +329,8 @@
                             <div class="result-icon">✦</div>
                             <h3>O resultado da IA aparecerá aqui</h3>
                             <p>
-                                Preencha os parâmetros acima e clique em
-                                <strong>Buscar com IA</strong>.
+                                Selecione os filtros desejados e clique em
+                                <strong>Analisar perfil</strong>.
                             </p>
                         </div>
                     </div>
