@@ -487,7 +487,7 @@ input {
     width: 115px;
     height: 115px;
     border-radius: 50%;
-    background: conic-gradient(#0875c9 0 72%, #ffb400 68% 100%);
+    background: conic-gradient(#0875c9 0 65.5%, #ffb400 65.5% 100%);
 }
 
 .legend {
@@ -998,4 +998,16 @@ footer {
 }
 @media (max-width: 560px) {
     .parameter-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Aviso da área de IA */
+.ai-notice {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-left: 4px solid #ffb400;
+    background: #fff8e1;
+    color: #5a4a00;
+    font-size: 13px;
+    line-height: 1.45;
 }

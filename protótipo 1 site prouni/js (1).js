@@ -24,15 +24,107 @@ document.querySelectorAll(".main-nav a").forEach(link => {
 /* ==========================================================
    ANÁLISE INTELIGENTE — ENVIO DOS 7 PARÂMETROS
    ========================================================== */
+/* ----------------------------------------------------------
+   LISTA DE CURSOS DO MODELO
+   O modelo foi treinado com os 40 cursos mais frequentes + "Outros".
+   Lista extraída da base (Orange/Pivot), na grafia exata. Alguns nomes são
+   variações do mesmo curso na base (ex.: "Educação Física" e "Educaçao Física").
+   ---------------------------------------------------------- */
+const CURSOS_TOP40 = [
+    "Administração",
+    "Direito",
+    "Pedagogia",
+    "Ciências Contábeis",
+    "Educação Física",
+    "Engenharia Civil",
+    "Enfermagem",
+    "Psicologia",
+    "Gestão De Recursos Humanos",
+    "Fisioterapia",
+    "Arquitetura E Urbanismo",
+    "Engenharia De Produção",
+    "Serviço Social",
+    "Nutrição",
+    "Farmácia",
+    "Comunicação Social",
+    "Análise E Desenvolvimento De Sistemas",
+    "Engenharia Elétrica",
+    "Engenharia Mecânica",
+    "Educaçao Física",
+    "Logística",
+    "Odontologia",
+    "Biomedicina",
+    "Sistemas De Informação",
+    "Marketing",
+    "Processos Gerenciais",
+    "Medicina Veterinária",
+    "História",
+    "Gestão Financeira",
+    "Ciências Biológicas",
+    "Comunicação Social - Publicidade E Propaganda",
+    "Pedagogia(Ead)",
+    "Sistema De Informação",
+    "Comunicação Social Com Habilitação Em Publicidade E Propaganda",
+    "Matemática",
+    "Medicina",
+    "Publicidade E Propaganda",
+    "Estética E Cosmética",
+    "Gestão Comercial",
+    "Gastronomia"
+];
+
+const selectCurso = document.getElementById("iaCurso");
+if (selectCurso) {
+    [...CURSOS_TOP40, "Outros"].forEach(curso => {
+        const opcao = document.createElement("option");
+        opcao.value = curso;
+        opcao.textContent = curso === "Outros" ? "Outros (demais cursos)" : curso;
+        selectCurso.appendChild(opcao);
+    });
+}
+
+/* ----------------------------------------------------------
+   MODALIDADE x TURNO
+   Na base, turno "Curso a distância" só existe na modalidade EAD.
+   ---------------------------------------------------------- */
+const selectModalidade = document.getElementById("iaModalidade");
+const selectTurno = document.getElementById("iaTurno");
+const TURNO_EAD = "Curso a distância";
+
+function sincronizarModalidadeTurno(origem) {
+    if (!selectModalidade || !selectTurno) return;
+    const opcaoEad = [...selectTurno.options].find(o => o.value === TURNO_EAD);
+
+    if (origem === "turno" && selectTurno.value === TURNO_EAD) {
+        selectModalidade.value = "EAD";
+    }
+
+    if (selectModalidade.value === "EAD") {
+        selectTurno.value = TURNO_EAD;
+        selectTurno.disabled = true;
+    } else {
+        selectTurno.disabled = false;
+        if (selectModalidade.value === "Presencial" && selectTurno.value === TURNO_EAD) {
+            selectTurno.value = "";
+        }
+    }
+    if (opcaoEad) opcaoEad.hidden = selectModalidade.value === "Presencial";
+}
+
+selectModalidade?.addEventListener("change", () => sincronizarModalidadeTurno("modalidade"));
+selectTurno?.addEventListener("change", () => sincronizarModalidadeTurno("turno"));
+
 const aiButton = document.getElementById("aiButton");
 const aiResult = document.getElementById("aiResult");
 
 aiButton?.addEventListener("click", async () => {
     const parametros = obterParametros();
-    const possuiFiltro = Object.values(parametros).some(valor => valor !== null && valor !== "");
+    const faltando = Object.entries(parametros)
+        .filter(([, valor]) => valor === null || valor === "")
+        .map(([chave]) => rotulosParametros[chave]);
 
-    if (!possuiFiltro) {
-        mostrarErro("Selecione pelo menos um parâmetro para realizar a análise.");
+    if (faltando.length > 0) {
+        mostrarErro(`Preencha todos os campos. Faltando: ${faltando.join(", ")}.`);
         return;
     }
 
@@ -103,7 +195,7 @@ function gerarResultadoDemonstracao(parametros) {
     return new Promise(resolve => setTimeout(() => {
         const selecionados = Object.entries(parametros)
             .filter(([, valor]) => valor !== null)
-            .map(([chave, valor]) => `${rotulosParametros[chave]}: ${valor}`);
+            .map(([chave, valor]) => `${rotulosParametros[chave]}: ${textoDoCampo(chave) || valor}`);
 
         resolve({
             titulo: "Prévia dos parâmetros selecionados",
@@ -116,6 +208,18 @@ function gerarResultadoDemonstracao(parametros) {
             observacao: "Esta é apenas uma prévia da interface. Nenhuma previsão foi calculada e nenhum dado foi consultado. Quando o back-end estiver conectado, desative MODO_DEMONSTRACAO para receber o resultado real da IA."
         });
     }, 500));
+}
+
+const idsCampos = {
+    modalidadeEnsino: "iaModalidade", nomeCurso: "iaCurso", turnoCurso: "iaTurno",
+    sexoBeneficiario: "iaSexo", racaCorBeneficiario: "iaRaca",
+    beneficiarioDeficienciaFisica: "iaDeficiencia", ufBeneficiario: "iaUF"
+};
+
+// Texto exibido no campo (ex.: "Feminino"), enquanto o valor enviado é o da base (ex.: "F").
+function textoDoCampo(chave) {
+    const el = document.getElementById(idsCampos[chave]);
+    return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : null;
 }
 
 const rotulosParametros = {
@@ -132,11 +236,16 @@ const rotulosParametros = {
    GRÁFICOS DO PERFIL — DADOS ILUSTRATIVOS JÁ EXISTENTES
    ========================================================== */
 const dadosPerfil = {
-    sexo: [{ nome: "Feminino", valor: 60 }, { nome: "Masculino", valor: 40 }],
+    // Fonte: EDA da Etapa 1 (236.636 registros): 128.976 feminino e 107.660 masculino.
+    sexo: [{ nome: "Feminino", valor: 54.5 }, { nome: "Masculino", valor: 45.5 }],
+    // Fonte: contagens do Orange (Pivot) sobre os 236.636 registros.
     raca: [
-        { nome: "Parda", valor: 15.5 }, { nome: "Branca", valor: 34.9 },
-        { nome: "Preta", valor: 13.5 }, { nome: "Amarela", valor: 2.4 },
-        { nome: "Indígena", valor: 0.1 }
+        { nome: "Parda", valor: 45.31 },
+        { nome: "Branca", valor: 39.92 },
+        { nome: "Preta", valor: 12.99 },
+        { nome: "Amarela", valor: 1.69 },
+        { nome: "Indígena", valor: 0.08 },
+        { nome: "Não informada", valor: 0.01 }
     ]
 };
 
@@ -162,17 +271,17 @@ if (graficoPerfil) {
             barra.style.width = `${item.valor}%`;
             const percentual = document.createElement("span");
             percentual.className = "barra-percentual";
-            percentual.textContent = `${item.valor}%`;
+            percentual.textContent = `${item.valor.toLocaleString("pt-BR")}%`;
             area.appendChild(barra);
             linha.append(nome, area, percentual);
             grupo.appendChild(linha);
         });
         return grupo;
     }
-    graficoPerfil.append(
-        criarGrupoGrafico("Sexo", dadosPerfil.sexo),
-        criarGrupoGrafico("Raça/Cor", dadosPerfil.raca)
-    );
+    graficoPerfil.append(criarGrupoGrafico("Sexo", dadosPerfil.sexo));
+    if (dadosPerfil.raca.length > 0) {
+        graficoPerfil.append(criarGrupoGrafico("Raça/Cor", dadosPerfil.raca));
+    }
 }
 
 /* ==========================================================

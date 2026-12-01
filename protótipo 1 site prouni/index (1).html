@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Plataforma de análise de dados do Prouni 2017 com recomendações baseadas em IA.">
+    <meta name="description" content="Projeto acadêmico: análise dos dados do Prouni 2017 e previsão do tipo de bolsa com inteligência artificial.">
     <title>Prouni | Análise de Dados 2017</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -74,7 +74,7 @@
 
                 <div class="hero-image">
                     <div class="image-placeholder">
-                        <img src="Imagem da plataforma.jfif" alt="imagem que referencia estudantes ultilizando a plataforma para ver se passaram no prouni" class="imagem_da_plataforma">
+                        <img src="Imagem da plataforma.jfif" alt="Estudantes universitários estudando juntos em uma biblioteca" class="imagem_da_plataforma">
                     </div>
                 </div>
 
@@ -148,11 +148,11 @@
                     </div>
                     <div class="metric">
                         <span class="metric-icon green">✓</span>
-                        <div><small>Bolsa integral</small><strong>100%</strong></div>
+                        <div><small>Bolsa integral (100%)</small><strong>155.041</strong></div>
                     </div>
                     <div class="metric">
                         <span class="metric-icon orange">◕</span>
-                        <div><small>Bolsa parcial</small><strong>50%</strong></div>
+                        <div><small>Bolsa parcial (50%)</small><strong>81.595</strong></div>
                     </div>
                 </div>
 
@@ -162,8 +162,8 @@
                         <div class="pie-wrap">
                             <div class="pie-chart"></div>
                             <div class="legend">
-                                <span><i class="blue"></i> Bolsa integral (72%)</span>
-                                <span><i class="orange"></i> Bolsa parcial (28%)</span>
+                                <span><i class="blue"></i> Bolsa integral (65,5%)</span>
+                                <span><i class="orange"></i> Bolsa parcial (34,5%)</span>
                             </div>
                         </div>
                     </article>
@@ -195,13 +195,13 @@
 
 
                     <article class="chart-card">
-                        <h3>Distribuição por região/UF</h3>
+                        <h3>Distribuição por região</h3>
                         <div class="region-list">
-                            <span><i></i> Norte <b>25,93%</b></span>
-                            <span><i></i> Nordeste <b>33,33%</b></span>
-                            <span><i></i> Centro-Oeste <b>14,81%</b></span>
-                            <span><i></i> Sudeste <b>14,81%</b></span>
-                            <span><i></i> Sul <b>11,11%</b></span>
+                            <span><i></i> Sudeste <b>44,42%</b></span>
+                            <span><i></i> Nordeste <b>20,80%</b></span>
+                            <span><i></i> Sul <b>19,12%</b></span>
+                            <span><i></i> Centro-Oeste <b>8,58%</b></span>
+                            <span><i></i> Norte <b>7,09%</b></span>
                         </div>
                     </article>
                 </div>
@@ -216,7 +216,7 @@
                     <div>
                         <h2>Análise inteligente dos dados</h2>
                         <p>
-                            Informe as características do perfil que deseja analisar. Os parâmetros serão enviados ao serviço de inteligência artificial para gerar o resultado.
+                            Informe as sete características do perfil. Elas serão enviadas ao modelo de inteligência artificial, que estima qual tipo de bolsa (integral ou parcial) é mais provável para esse perfil.
                         </p>
                     </div>
                 </div>
@@ -224,12 +224,13 @@
                 <div class="ai-panel">
                     <div class="ai-parameters">
                         <h3>Parâmetros da análise</h3>
+                        <p class="ai-notice">Todos os campos são obrigatórios. O modelo foi treinado com beneficiários do Prouni 2017: ele estima o <strong>tipo</strong> de bolsa entre quem já foi contemplado e <strong>não</strong> verifica elegibilidade nem a chance de aprovação. Projeto acadêmico, sem vínculo oficial com o MEC.</p>
 
                         <div class="parameter-grid">
                             <div class="field">
                                 <label for="iaModalidade">Modalidade de ensino</label>
                                 <select id="iaModalidade" name="modalidadeEnsino">
-                                    <option value="">Todas as modalidades</option>
+                                    <option value="" disabled selected>Selecione</option>
                                     <option value="Presencial">Presencial</option>
                                     <option value="EAD">Educação a distância (EAD)</option>
                                 </select>
@@ -237,56 +238,58 @@
 
                             <div class="field">
                                 <label for="iaCurso">Curso</label>
-                                <input id="iaCurso" name="curso" type="text" placeholder="Ex.: Administração">
+                                <select id="iaCurso" name="curso">
+                                    <option value="" disabled selected>Selecione</option>
+                                </select>
                             </div>
 
                             <div class="field">
                                 <label for="iaTurno">Turno do curso</label>
                                 <select id="iaTurno" name="turnoCurso">
-                                    <option value="">Todos os turnos</option>
+                                    <option value="" disabled selected>Selecione</option>
                                     <option value="Matutino">Matutino</option>
                                     <option value="Vespertino">Vespertino</option>
                                     <option value="Noturno">Noturno</option>
                                     <option value="Integral">Integral</option>
-                                    <option value="EAD">A distância</option>
+                                    <option value="Curso a distância">A distância (EAD)</option>
                                 </select>
                             </div>
 
                             <div class="field">
                                 <label for="iaSexo">Sexo do beneficiário</label>
                                 <select id="iaSexo" name="sexoBeneficiario">
-                                    <option value="">Todos</option>
-                                    <option value="Feminino">Feminino</option>
-                                    <option value="Masculino">Masculino</option>
+                                    <option value="" disabled selected>Selecione</option>
+                                    <option value="F">Feminino</option>
+                                    <option value="M">Masculino</option>
                                 </select>
                             </div>
 
                             <div class="field">
                                 <label for="iaRaca">Raça/cor do beneficiário</label>
                                 <select id="iaRaca" name="racaCorBeneficiario">
-                                    <option value="">Todas</option>
+                                    <option value="" disabled selected>Selecione</option>
                                     <option value="Branca">Branca</option>
                                     <option value="Preta">Preta</option>
                                     <option value="Parda">Parda</option>
                                     <option value="Amarela">Amarela</option>
                                     <option value="Indígena">Indígena</option>
-                                    <option value="Não informado">Não informado</option>
+                                    <option value="Não informada">Não informada</option>
                                 </select>
                             </div>
 
                             <div class="field">
                                 <label for="iaDeficiencia">Pessoa com deficiência</label>
                                 <select id="iaDeficiencia" name="beneficiarioDeficiencia">
-                                    <option value="">Indiferente</option>
-                                    <option value="Sim">Sim</option>
-                                    <option value="Não">Não</option>
+                                    <option value="" disabled selected>Selecione</option>
+                                    <option value="S">Sim</option>
+                                    <option value="N">Não</option>
                                 </select>
                             </div>
 
                             <div class="field">
                                 <label for="iaUF">Estado (UF)</label>
                                 <select id="iaUF" name="ufBeneficiario">
-                                    <option value="">Todos os estados</option>
+                                    <option value="" disabled selected>Selecione</option>
                                     <option value="AC">Acre (AC)</option>
                                     <option value="AL">Alagoas (AL)</option>
                                     <option value="AP">Amapá (AP)</option>
@@ -348,7 +351,7 @@
                 </details>
                 <details>
                     <summary>O que esta plataforma analisa?</summary>
-                    <p>Analisa a partir das informações do Portal Único de Acesso ao Ensino Superior do Ministério da Educação (MEC) se os estudantes podem receber e qual tipo de bolsa será recebido pelo estudante.</p>
+                    <p>Apresenta uma análise exploratória dos dados dos beneficiários do Prouni em 2017 (Portal Brasileiro de Dados Abertos) e usa um modelo de inteligência artificial para estimar qual tipo de bolsa, integral ou parcial, é mais provável para um determinado perfil. A plataforma não verifica elegibilidade nem substitui o processo oficial de seleção.</p>
                 </details>
             </div>
         </section>
