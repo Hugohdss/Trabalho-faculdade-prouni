@@ -4,11 +4,14 @@
 
 // Informe aqui o endereço do endpoint criado no back-end.
 // Exemplo: http://localhost:3000/api/analisar-perfil
-const URL_BACKEND = "COLOQUE_A_URL_DO_BACKEND_AQUI";
+const URL_BACKEND = "http://127.0.0.1:5000/api/analisar-perfil";
 
 // Enquanto o back-end não estiver pronto, true exibe apenas um retorno demonstrativo.
 // Altere para false quando configurar URL_BACKEND.
-const MODO_DEMONSTRACAO = true;
+const MODO_DEMONSTRACAO = false;
+
+// Erro com mensagem vinda do back-end (ex.: campo faltando, valor inválido).
+class ErroApi extends Error {}
 
 /* ==========================================================
    MENU RESPONSIVO
@@ -138,7 +141,9 @@ aiButton?.addEventListener("click", async () => {
         mostrarResultado(resultado);
     } catch (error) {
         console.error("Erro ao consultar o back-end:", error);
-        mostrarErro("Não foi possível realizar a análise. Verifique se o back-end está ativo e se o endereço da API está correto.");
+        mostrarErro(error instanceof ErroApi
+            ? error.message
+            : "Não foi possível realizar a análise. Verifique se o back-end está ativo e se o endereço da API está correto.");
     } finally {
         aiButton.disabled = false;
     }
@@ -173,8 +178,10 @@ async function enviarParaBackend(parametros) {
         body: JSON.stringify(parametros)
     });
 
-    if (!response.ok) throw new Error(`Falha no back-end: HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new ErroApi(data.erro || `Falha no back-end: HTTP ${response.status}`);
+    }
 
     // O back-end pode retornar { resultado: "..." }, { resumo: "..." } ou { mensagem: "..." }.
     const texto = data.resultado || data.resumo || data.mensagem || data.predicao;

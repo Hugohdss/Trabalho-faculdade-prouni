@@ -1,0 +1,130 @@
+{
+    "versao_sklearn": "1.6.1",
+    "variavel_alvo": "TIPO_BOLSA",
+    "classes": [
+        "BOLSA INTEGRAL",
+        "BOLSA PARCIAL 50%"
+    ],
+    "campos": {
+        "MODALIDADE_ENSINO_BOLSA": {
+            "rotulo": "Modalidade de ensino",
+            "opcoes": [
+                "EAD",
+                "Presencial"
+            ]
+        },
+        "NOME_CURSO_BOLSA": {
+            "rotulo": "Curso",
+            "opcoes": [
+                "Administração",
+                "Análise E Desenvolvimento De Sistemas",
+                "Arquitetura E Urbanismo",
+                "Biomedicina",
+                "Ciências Biológicas",
+                "Ciências Contábeis",
+                "Comunicação Social",
+                "Comunicação Social - Publicidade E Propaganda",
+                "Comunicação Social Com Habilitação Em Publicidade E Propaganda",
+                "Direito",
+                "Educaçao Física",
+                "Educação Física",
+                "Enfermagem",
+                "Engenharia Civil",
+                "Engenharia De Produção",
+                "Engenharia Elétrica",
+                "Engenharia Mecânica",
+                "Estética E Cosmética",
+                "Farmácia",
+                "Fisioterapia",
+                "Gastronomia",
+                "Gestão Comercial",
+                "Gestão De Recursos Humanos",
+                "Gestão Financeira",
+                "História",
+                "Logística",
+                "Marketing",
+                "Matemática",
+                "Medicina",
+                "Medicina Veterinária",
+                "Nutrição",
+                "Odontologia",
+                "Outros",
+                "Pedagogia",
+                "Pedagogia(Ead)",
+                "Processos Gerenciais",
+                "Psicologia",
+                "Publicidade E Propaganda",
+                "Serviço Social",
+                "Sistema De Informação",
+                "Sistemas De Informação"
+            ]
+        },
+        "NOME_TURNO_CURSO_BOLSA": {
+            "rotulo": "Turno",
+            "opcoes": [
+                "Curso a distância",
+                "Integral",
+                "Matutino",
+                "Noturno",
+                "Vespertino"
+            ]
+        },
+        "SEXO_BENEFICIARIO_BOLSA": {
+            "rotulo": "Sexo",
+            "opcoes": [
+                "F",
+                "M"
+            ]
+        },
+        "RACA_BENEFICIARIO_BOLSA": {
+            "rotulo": "Raça/Cor",
+            "opcoes": [
+                "Amarela",
+                "Branca",
+                "Indígena",
+                "Não Informada",
+                "Parda",
+                "Preta"
+            ]
+        },
+        "BENEFICIARIO_DEFICIENTE_FISICO": {
+            "rotulo": "Pessoa com deficiência física",
+            "opcoes": [
+                "N",
+                "S"
+            ]
+        },
+        "SIGLA_UF_BENEFICIARIO_BOLSA": {
+            "rotulo": "Estado",
+            "opcoes": [
+                "AC",
+                "AL",
+                "AM",
+                "AP",
+                "BA",
+                "CE",
+                "DF",
+                "ES",
+                "GO",
+                "MA",
+                "MG",
+                "MS",
+                "MT",
+                "PA",
+                "PB",
+                "PE",
+                "PI",
+                "PR",
+                "RJ",
+                "RN",
+                "RO",
+                "RR",
+                "RS",
+                "SC",
+                "SE",
+                "SP",
+                "TO"
+            ]
+        }
+    }
+}
